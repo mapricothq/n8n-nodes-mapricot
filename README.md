@@ -49,7 +49,7 @@ Install the development node in n8n, add a capped Geocoding server key, and manu
 
 ## Publishing
 
-Stage the package through the GitHub Actions **Publish** workflow with npm provenance; then a maintainer reviews and approves the staged version in npm using 2FA. For the initial package, configure a short-lived **stage-only** npm token with only the permissions needed to create the package as GitHub Actions secret `NPM_TOKEN`. Once the package exists, configure npm trusted publishing for `mapricothq/n8n-nodes-mapricot`, workflow `publish.yml`, with staged publishing allowed, and remove the token. Never paste credentials in chat, source code, or workflow inputs. After publication, submit through the [n8n Creator Portal](https://creators.n8n.io/nodes).
+Bootstrap the package once using an authenticated npm maintainer CLI session. After the package exists, configure npm trusted publishing for `mapricothq/n8n-nodes-mapricot`, workflow `publish.yml`, with direct publishing allowed. Bump the package version and run the GitHub Actions **Publish** workflow to publish with provenance via OIDC. No npm token is required in GitHub. Never paste credentials in chat, source code, or workflow inputs. Submit the provenance-bearing release through the [n8n Creator Portal](https://creators.n8n.io/nodes).
 
 ## Support
 
