@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-mapricot.mapricot",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [{"url": "https://mapricot.com/docs/api-keys/"}],
+		"primaryDocumentation": [{"url": "https://mapricot.com/docs/geocoding/"}]
+	}
+}

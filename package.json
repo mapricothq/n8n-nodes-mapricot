@@ -1,0 +1,17 @@
+{
+  "name": "n8n-nodes-mapricot",
+  "version": "0.1.0",
+  "description": "Mapricot geocoding, reverse geocoding and address autocomplete for n8n",
+  "license": "MIT",
+  "homepage": "https://mapricot.com/docs/geocoding/",
+  "keywords": ["n8n-community-node-package", "mapricot", "geocoding", "geospatial", "address"],
+  "author": {"name":"Mapricot","email":"support@mapricot.com"},
+  "repository": {"type":"git","url":"https://github.com/mapricothq/n8n-nodes-mapricot.git"},
+  "bugs": {"url":"https://github.com/mapricothq/n8n-nodes-mapricot/issues"},
+  "scripts":{"build":"n8n-node build","dev":"n8n-node dev","lint":"n8n-node lint","lint:fix":"n8n-node lint --fix","test":"node --test tests/*.test.cjs","prepublishOnly":"npm run lint && npm run build && npm test"},
+  "files":["dist","examples"],
+  "n8n":{"n8nNodesApiVersion":1,"strict":true,"credentials":["dist/credentials/MapricotApi.credentials.js"],"nodes":["dist/nodes/Mapricot/Mapricot.node.js"]},
+  "devDependencies":{"@n8n/node-cli":"1.6.4","eslint":"9.39.4","prettier":"3.8.3","typescript":"5.9.3"},
+  "peerDependencies":{"n8n-workflow":"*"},
+  "publishConfig":{"access":"public"}
+}

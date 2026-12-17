@@ -1,0 +1,16 @@
+{
+  "name": "Geocode spreadsheet addresses with Mapricot",
+  "nodes": [
+    {"parameters":{},"id":"28542db0-a132-4be6-8247-6c459b7ac001","name":"When clicking Test workflow","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0]},
+    {"parameters":{"jsCode":"return [\n  { json: { rowId: 1, address: '10 Downing Street, London, UK' } },\n  { json: { rowId: 2, address: 'Eiffel Tower, Paris, France' } }\n];"},"id":"28542db0-a132-4be6-8247-6c459b7ac002","name":"Example rows","type":"n8n-nodes-base.code","typeVersion":2,"position":[220,0]},
+    {"parameters":{"operation":"search","query":"={{ $json.address }}","maxResults":1,"options":{}},"id":"28542db0-a132-4be6-8247-6c459b7ac003","name":"Geocode address","type":"n8n-nodes-mapricot.mapricot","typeVersion":1,"position":[440,0]},
+    {"parameters":{"jsCode":"return $input.all().map((item, i) => {\n  const original = $('Example rows').itemMatching(i).json;\n  const match = item.json.results?.[0];\n  return { json: { ...original, matched: Boolean(match), label: match?.label ?? null, latitude: match?.lat ?? null, longitude: match?.lon ?? null, matchType: match?.type ?? null, attribution: item.json.attribution ?? [] }, pairedItem: { item: i } };\n});"},"id":"28542db0-a132-4be6-8247-6c459b7ac004","name":"Format spreadsheet rows","type":"n8n-nodes-base.code","typeVersion":2,"position":[660,0]}
+  ],
+  "connections": {
+    "When clicking Test workflow":{"main":[[{"node":"Example rows","type":"main","index":0}]]},
+    "Example rows":{"main":[[{"node":"Geocode address","type":"main","index":0}]]},
+    "Geocode address":{"main":[[{"node":"Format spreadsheet rows","type":"main","index":0}]]}
+  },
+  "settings":{"executionOrder":"v1"},
+  "active":false
+}
