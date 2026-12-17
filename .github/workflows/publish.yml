@@ -14,13 +14,11 @@ jobs:
           node-version: '24'
           cache: npm
           registry-url: 'https://registry.npmjs.org'
-      - name: Use npm with staged publishing support
+      - name: Use npm with trusted publishing support
         run: npm install --global npm@11.21.3
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      - name: Stage for publishing with provenance
-        run: npm stage publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish with trusted publishing and provenance
+        run: npm publish --provenance --access public
